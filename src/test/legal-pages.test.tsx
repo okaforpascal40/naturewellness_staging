@@ -27,7 +27,7 @@ describe.each([
     renderAt(path);
     expect(screen.getByRole("heading", { level: 1, name: title })).toBeInTheDocument();
     expect(screen.getByText(`Effective date: ${LEGAL.effectiveDate}`)).toBeInTheDocument();
-    expect(screen.getAllByText(/Emerald Innovation Hub/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Emerald Innovation Hub \(Pty\) Ltd/).length).toBeGreaterThan(0);
     const emails = screen.getAllByRole("link", { name: "naturewellnessee47@gmail.com" });
     expect(emails.length).toBeGreaterThan(0);
     emails.forEach((a) => expect(a).toHaveAttribute("href", "mailto:naturewellnessee47@gmail.com"));
@@ -41,7 +41,7 @@ describe("Footer", () => {
         <Footer />
       </MemoryRouter>,
     );
-    expect(screen.getByText("© 2026 Emerald Innovation Hub")).toBeInTheDocument();
+    expect(screen.getByText("© 2026 Emerald Innovation Hub (Pty) Ltd")).toBeInTheDocument();
     const nav = screen.getByRole("navigation", { name: "Legal" });
     expect(within(nav).getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy");
     expect(within(nav).getByRole("link", { name: "Terms of Service" })).toHaveAttribute("href", "/terms");
