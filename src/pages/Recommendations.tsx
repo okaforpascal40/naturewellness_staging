@@ -568,7 +568,7 @@ const Recommendations = () => {
                 {/* -------------------- SUMMARY -------------------- */}
                 <TabsContent value="summary" className="animate-fade-in">
                   <div className="grid gap-6 lg:grid-cols-3">
-                    <div className="space-y-8 lg:col-span-2">
+                    <div className="min-w-0 space-y-8 lg:col-span-2">
                       {/* AI summary — hidden entirely when it cannot be produced */}
                       {(summaryLoading || summary) && !summaryFailed && (
                         <section
@@ -727,7 +727,7 @@ const Recommendations = () => {
                     </div>
 
                     {/* Evidence summary */}
-                    <div className="lg:col-span-1">
+                    <div className="min-w-0 lg:col-span-1">
                       <Card className="rounded-2xl border-border/70 p-5 shadow-sm">
                         <h3 className="text-base font-bold text-secondary">Evidence Summary</h3>
                         <p className="mt-0.5 text-xs text-muted-foreground">

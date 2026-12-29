@@ -130,6 +130,20 @@ describe("Summary tab evidence sources", () => {
   });
 });
 
+describe("Summary tab mobile layout", () => {
+  it("lets the grid columns shrink so the food strip cannot widen the page", async () => {
+    await renderPage();
+
+    // jsdom has no layout, so assert the class that overrides the grid item's
+    // default min-width:auto. Without it the strip stretches the column to
+    // its full scroll width on phones.
+    const grid = screen.getByRole("tabpanel", { name: "Summary" }).firstElementChild!;
+    expect(grid).toHaveClass("grid");
+    expect(grid.children).toHaveLength(2);
+    for (const column of grid.children) expect(column).toHaveClass("min-w-0");
+  });
+});
+
 describe("References tab", () => {
   it("shows one card per phytochemical–gene pair with working PubMed links", async () => {
     await renderPage();
